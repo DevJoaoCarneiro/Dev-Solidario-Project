@@ -1,6 +1,8 @@
 
 node_module/
 
+BackEnd/uploads/
+
 .env
 
 dist/
