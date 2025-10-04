@@ -57,12 +57,12 @@ body {
     box-shadow: 0px 8px 19px 4px rgba(49, 49, 49, 0.89);
 }
 
-.container h1 {
-    font-family: 'Oswald', sans-serif;
-    font-weight: 600;
-    color: var(--cor-fonte);
-    font-size: 35px;
+.menu_container{
+    text-align: center;
+    margin: 30px 0px;
+    
 }
+
 
 .container_navbar {
     display: flex;
@@ -162,11 +162,10 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    margin: 50px 35px;
+    
 }
 
 .container_button_lista h1 {
-    margin-bottom: 20px;
     font-size: 40px;
     color: var(--cor-fonte);
 }
@@ -274,7 +273,7 @@ body {
     background-position: center;
     color: var(--branco-background);
     width: 100%;
-    height: 400px;
+    height: clamp(300px, 400px, 600px);
     gap: 40px;
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
@@ -423,6 +422,9 @@ body {
 
 .horario_atendimento_imagem {
     width: 30%;
+    background-size: auto;
+    background-repeat: no-repeat;
+    background-position: center;
     border: 4px solid var(--branco-background);
     border-radius: 20px;
 }
@@ -523,6 +525,11 @@ body {
         display: none;
     }
 
+    .horario_atendimento{
+        display: flex;
+        justify-content: center;
+    }
+
     .container_image {
         justify-content: center;
         align-items: center;
@@ -596,14 +603,12 @@ body {
     }
 
     .imagens_bottom_1 {
-        top: 500px;
-        left: 10%;
+        top: 600px;
         transform: rotate(-8deg);
     }
 
     .imagens_bottom_2 {
-        top: 280px;
-        right: 10%;
+        top: 350px;
         transform: rotate(8deg);
     }
 
@@ -612,6 +617,10 @@ body {
         visibility: hidden;
     }
 
+    .nossa_historia{
+        
+        margin-bottom: 100px;
+    }
     .nossa_historia p {
         margin: 0 20px;
         font-size: 16px;

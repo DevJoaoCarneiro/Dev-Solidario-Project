@@ -3,14 +3,15 @@ import { open } from 'sqlite'
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const dbPath = path.join(__dirname, '..', 'database.db');
 
-export async function openDb () {
-  console.log("CONECTANDO AO BANCO DE DADOS EM:", dbPath);
+export async function openDb() {
+  if (!process.env.DB_PATH) {
+    throw new Error("A variável de ambiente DB_PATH não está definida no arquivo .env");
+  }
+
+  console.log("CONECTANDO AO BANCO DE DADOS EM:", process.env.DB_PATH);
   return open({
-    filename: './database.db',
+    filename: process.env.DB_PATH, // <-- SOLUÇÃO AQUI
     driver: sqlite3.Database
-  })
+  });
 }
