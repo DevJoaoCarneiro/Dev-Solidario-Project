@@ -21,7 +21,7 @@ const upload = multer({ storage });
 const app = express();
 app.use(express.json());
 app.use(cors({
-    origin: process.env.LOCAL_HOST,
+    origin: process.env.CORS_ORIGIN,
     credentials: true
 }));
 app.use('/uploads', express.static('uploads'));
@@ -31,7 +31,7 @@ app.use(session({
     resave: false,
     saveUninitialized: false,
     cookie: {
-        secure: false,
+        secure: process.env.NODE_ENV === 'production',
         httpOnly: true,
         sameSite: 'lax',
         maxAge: 1000 * 60 * 60 * 8
@@ -155,7 +155,7 @@ app.post('/api/login', async (req, res) => {
             }
             return res.json({
                 success: true,
-                redirectUrl: '../FrontEnd/listaItem.html'
+                redirectUrl: process.env.FRONTEND_URL
             })
         }
         return res.status(401).json({ success: false, message: "Credenciais inválidas." });
@@ -174,6 +174,9 @@ app.post('/api/logout', (req, res) => {
     });
 });
 
-app.listen(process.env.PORT, '127.0.0.1', () => {
-    console.log("API rodando em :"+process.env.LOCAL_HOST);
+const PORT = process.env.PORT || 3000; 
+const HOST = process.env.HOST || '0.0.0.0';
+
+app.listen(PORT, HOST, () => {
+    console.log(`🚀 API rodando em http://${HOST}:${PORT}`);
 });
