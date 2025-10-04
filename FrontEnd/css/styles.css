@@ -5,15 +5,18 @@ html {
 }
 
 .hidden {
-  opacity: 0;
-  transform: translateY(50px); 
-  transition: all 1s ease-out; 
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease-out;
 }
 
+.menu-card{
+    overflow: hidden;
+}
 
 .show {
-  opacity: 1;
-  transform: translateY(0);
+    opacity: 1;
+    transform: translateY(0);
 }
 
 :root {
@@ -54,12 +57,12 @@ body {
     box-shadow: 0px 8px 19px 4px rgba(49, 49, 49, 0.89);
 }
 
-.container h1 {
-    font-family: 'Oswald', sans-serif;
-    font-weight: 600;
-    color: var(--cor-fonte);
-    font-size: 35px;
+.menu_container{
+    text-align: center;
+    margin: 30px 0px;
+    
 }
+
 
 .container_navbar {
     display: flex;
@@ -154,17 +157,15 @@ body {
     text-align: center;
 }
 
-
 .container_button_lista {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    margin: 50px 35px;
+    
 }
 
 .container_button_lista h1 {
-    margin-bottom: 20px;
     font-size: 40px;
     color: var(--cor-fonte);
 }
@@ -187,6 +188,13 @@ body {
     cursor: pointer;
 }
 
+.button_style::before {
+    display: block;
+    text-align: center;
+    line-height: 50px;
+    font-size: 80px;
+    color: white;
+}
 
 .button_style:hover {
     background-color: var(--laranja-button);
@@ -214,7 +222,6 @@ body {
     justify-content: center;
     gap: 1.5rem;
     margin: 20px;
-
 }
 
 .box {
@@ -225,6 +232,7 @@ body {
     max-width: 400px;
     display: flex;
     flex-direction: column;
+    background-color: var(--branco-background);
 }
 
 .box img {
@@ -259,10 +267,13 @@ body {
     justify-content: center;
     flex-direction: column;
     align-items: center;
-    background-color: var(--green-color);
+    background-image: url('../img/Vector.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
     color: var(--branco-background);
     width: 100%;
-    height: 400px;
+    height: clamp(300px, 400px, 600px);
     gap: 40px;
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
@@ -277,12 +288,6 @@ body {
     margin: 0px 400px;
 }
 
-.nossa_historia_button {
-    border: none;
-    padding: 20px 40px;
-    border-radius: 10px;
-    cursor: pointer;
-}
 
 .nossa_historia_button:hover {
     background-color: #6f8a42;
@@ -309,14 +314,14 @@ body {
 .imagens_bottom_1,
 .imagens_bottom_2 {
     position: absolute;
-    width: 480px;
+    width: clamp(280px, 30vw, 480px);
     border: 15px solid white;
     box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
     z-index: 10;
 }
 
 .imagens_bottom_1 {
-    top: 300px;
+    top: 350px;
     left: 5%;
     transform: rotate(-8deg);
 }
@@ -328,7 +333,7 @@ body {
 }
 
 .historia-texto-central h2 {
-
+    position: relative;
     font-size: 48px;
     font-weight: 300;
     font-style: italic;
@@ -336,6 +341,17 @@ body {
     text-align: center;
     line-height: 1.2;
     margin: 40px;
+}
+
+.historia-texto-central h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 45%;
+    width: 10%;
+    height: 8px;
+    background-color: var(--cor-fonte);
+
 }
 
 #menu-filters .button_style.active {
@@ -406,6 +422,9 @@ body {
 
 .horario_atendimento_imagem {
     width: 30%;
+    background-size: auto;
+    background-repeat: no-repeat;
+    background-position: center;
     border: 4px solid var(--branco-background);
     border-radius: 20px;
 }
@@ -457,6 +476,7 @@ body {
 }
 
 
+
 @media (max-width: 1550px) {
     .imagens_agrupadas {
         display: none;
@@ -503,6 +523,11 @@ body {
 
     .horario_atendimento_imagem {
         display: none;
+    }
+
+    .horario_atendimento{
+        display: flex;
+        justify-content: center;
     }
 
     .container_image {
@@ -578,14 +603,12 @@ body {
     }
 
     .imagens_bottom_1 {
-        top: 500px;
-        left: 10%;
+        top: 600px;
         transform: rotate(-8deg);
     }
 
     .imagens_bottom_2 {
-        top: 280px;
-        right: 10%;
+        top: 350px;
         transform: rotate(8deg);
     }
 
@@ -594,6 +617,10 @@ body {
         visibility: hidden;
     }
 
+    .nossa_historia{
+        
+        margin-bottom: 100px;
+    }
     .nossa_historia p {
         margin: 0 20px;
         font-size: 16px;
@@ -645,4 +672,5 @@ body {
     .footer_navbar p {
         font-size: 12px;/
     }
+
 }
